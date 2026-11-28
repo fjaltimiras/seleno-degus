@@ -1,0 +1,75 @@
+prediction	family	label	chrom	start	end	strand	n_exons	span_kb	overlapping_genes	assigned_gene
+DIO.1	DIO	selenocysteine	chr27	50406406	50407320	+	1	0.9	Dio3	Dio3
+DIO.10	DIO	cysteine	chr4	79928363	79928677	+	2	0.3	Cpt1a	
+DIO.3	DIO	selenocysteine	chr27	27049518	27058045	-	2	8.5	Dio2	Dio2
+DIO.4	DIO	selenocysteine	chr19	56704879	56720350	+	4	15.5	Dio1	Dio1
+GPX.13	GPX	selenocysteine	chr3	123374308	123376425	-	7	2.1	Gpx4	Gpx4
+GPX.14	GPX	cysteine	chr1	30511342	30511888	+	2	0.5	none	
+GPX.16	GPX	cysteine	chr19	55390526	55392837	+	2	2.3	Gpx7	Gpx7
+GPX.17	GPX	unaligned	chr19	52948710	52949125	+	2	0.4	none	
+GPX.20	GPX	cysteine	chr10	94991904	94995257	+	2	3.4	Cdc20b,Gpx8	Gpx8
+GPX.28	GPX	cysteine	chr13	119306075	119309150	-	4	3.1	Gpx6	Gpx6
+GPX.29	GPX	cysteine	chr13	119325509	119328056	+	4	2.5	Gpx5	Gpx5
+GPX.30	GPX	selenocysteine	chr11	116506419	116512407	+	5	6.0	Gpx3	Gpx3
+GPX.4	GPX	selenocysteine	chr6	63482220	63483041	+	2	0.8	Gpx1	Gpx1
+GPX.7	GPX	selenocysteine	chr27	16178192	16180783	-	2	2.6	Gpx2	Gpx2
+GPX.8	GPX	cysteine	chr16	72118478	72119053	-	1	0.6	Gpx7-l1	
+MSRB.1	MSRB	selenocysteine	chr9	82655550	82656260	+	1	0.7	none	
+MSRB.18	MSRB	selenocysteine	chr20	36468079	36472198	-	4	4.1	Msrb1	Msrb1
+MSRB.23	MSRB	cysteine	chr16	32249310	32466503	-	6	217.2	LOC111817041,Msrb3	
+MSRB.3	MSRB	cysteine	chr9	66261596	66278740	-	4	17.1	Msrb2	
+MSRB.7	MSRB	uga_containing	chr19	24171342	24171686	-	1	0.3	none	
+SBP2.1	SBP2	homologue	chr4	95430968	95469782	+	13	38.8	Secisbp2	Secisbp2
+SBP2.5	SBP2	homologue	chr8	5531816	5571951	+	16	40.1	Secisbp2l	
+SELENOF.1	SELENOF	selenocysteine	chr10	94802516	94803013	+	1	0.5	none	
+SELENOF.11	SELENOF	selenocysteine	chr5	88552350	88552598	-	1	0.2	none	
+SELENOF.13	SELENOF	selenocysteine	chr21	49184280	49240852	-	5	56.6	Selenof	Selenof
+SELENOF.15	SELENOF	unaligned	chr2	92631327	92631569	+	1	0.2	none	
+SELENOF.2	SELENOF	selenocysteine	chr19	3452429	3453031	-	1	0.6	none	
+SELENOF.5	SELENOF	selenocysteine	chr4	60579805	60580050	+	1	0.2	none	
+SELENOF.6	SELENOF	unaligned	chr4	111726514	111726756	+	1	0.2	none	
+SELENOF.7	SELENOF	unaligned	chr4	108790111	108790353	-	1	0.2	none	
+SELENOF.8	SELENOF	unaligned	chr4	5228500	5228739	+	1	0.2	none	
+SELENOH.1	SELENOH	pseudo	chr8	122833577	122833935	-	2	0.4	Marc2	
+SELENOH.3	SELENOH	selenocysteine	chr4	46791227	46791430	-	1	0.2	Ppp6r2	
+SELENOH.4	SELENOH	selenocysteine	chr4	53053938	53054682	-	3	0.7	Btbd18,Selenoh,Tmx2	Selenoh
+SELENOI.5	SELENOI	selenocysteine	chr12	90455204	90492287	-	10	37.1	Selenoi	Selenoi
+SELENOK.1	SELENOK	selenocysteine	chr8	95625586	95625870	+	1	0.3	Selenok-dl1	
+SELENOK.10	SELENOK	pseudo	chr13	85198300	85198579	-	2	0.3	Lyst	
+SELENOK.12	SELENOK	uga_containing	chr11	50479833	50480349	-	2	0.5	none	
+SELENOK.13	SELENOK	pseudo	chr19	64231490	64231804	-	1	0.3	Cmtm6	
+SELENOK.15	SELENOK	selenocysteine	chr19	87416215	87422880	+	4	6.7	Selenok	Selenok
+SELENOK.18	SELENOK	pseudo	chr19	31143501	31144258	-	3	0.8	Macf1	
+SELENOK.19	SELENOK	uga_containing	chr14	60319403	60319621	+	1	0.2	none	
+SELENOK.2	SELENOK	pseudo	chr8	98408822	98409103	-	3	0.3	Xpr1	
+SELENOK.22	SELENOK	pseudo	chr6	68776380	68776707	-	3	0.3	Dnajc13	
+SELENOK.23	SELENOK	pseudo	chr2	34569488	34569770	+	2	0.3	none	
+SELENOK.25	SELENOK	pseudo	chr2	20493042	20493285	-	2	0.2	none	
+SELENOK.28	SELENOK	pseudo	chr17	63629371	63629798	+	2	0.4	none	
+SELENOK.29	SELENOK	pseudo	chr18	37861665	37862068	-	4	0.4	Raet1e	
+SELENOK.3	SELENOK	unaligned	chrX	56842735	56843004	+	1	0.3	LOC101562218	
+SELENOK.31	SELENOK	pseudo	chr24	4973171	4973395	+	1	0.2	none	
+SELENOK.4	SELENOK	selenocysteine	chr16	35047497	35047769	-	1	0.3	Ppm1h	
+SELENOK.5	SELENOK	pseudo	chr3	41188840	41189121	+	1	0.3	Tmco6	
+SELENOK.6	SELENOK	glycine	chr3	67252407	67252688	-	1	0.3	none	
+SELENOK.7	SELENOK	uga_containing	chr1	129574933	129575229	-	1	0.3	Mrpl1	
+SELENOK.8	SELENOK	pseudo	chr13	86511249	86511531	-	2	0.3	Slc35f3	
+SELENOM.2	SELENOM	selenocysteine	chr20	25465616	25468133	+	5	2.5	Selenom,Smtn	Selenom
+SELENOM.5	SELENOM	selenocysteine	chr19	3374056	3374505	+	1	0.5	none	
+SELENON.12	SELENON	selenocysteine	chr19	17885953	17900070	+	12	14.1	Selenon	Selenon
+SELENOO.1	SELENOO	selenocysteine	chr4	46631769	46642052	+	9	10.3	Selenoo,Tubgcp6	Selenoo
+SELENOO.10	SELENOO	cysteine	chr9	62399945	62451151	+	19	51.2	Selenoo-l1	
+SELENOP.3	SELENOP	selenocysteine	chr23	52394563	52403152	+	4	8.6	Selenop	Selenop
+SELENOS.3	SELENOS	unaligned	chr15	67281796	67289379	+	5	7.6	Selenos	Selenos
+SELENOT.1	SELENOT	selenocysteine	chr12	74169768	74170355	+	1	0.6	LOC101571693	
+SELENOT.2	SELENOT	selenocysteine	chr6	74393068	74489916	+	2	96.8	none	
+SELENOT.27	SELENOT	selenocysteine	chr5	34367861	34368499	+	1	0.6	Galntl6,Selenot-dl1	
+SELENOT.3	SELENOT	selenocysteine	chr13	80576148	80576762	-	1	0.6	none	
+SELENOT.9	SELENOT	selenocysteine	chr16	53892320	53910982	+	5	18.7	Selenot	Selenot
+SELENOW.1	SELENOW	unaligned	chr7	4449709	4449906	+	1	0.2	Erbb2,Mien1	
+SELENOW.2	SELENOW	selenocysteine	chr2	31000319	31002522	+	5	2.2	Selenow	Selenow
+SELENOW.3	SELENOW	selenocysteine	chr2	22989373	22991296	+	6	1.9	Selenov	Selenov
+TXNRD.10	TXNRD	selenocysteine	chr2	152724614	152805905	+	14	81.3	Eid3,Txnrd1	Txnrd1
+TXNRD.20	TXNRD	selenocysteine	chr9	82114456	82160943	+	16	46.5	Txnrd3	Txnrd3
+TXNRD.34	TXNRD	selenocysteine	chr20	33291236	33348521	-	17	57.3	Txnrd2	Txnrd2
+eEFsec.3	eEFsec	pseudo	chr9	80488958	80714112	-	9	225.2	Eefsec	Eefsec

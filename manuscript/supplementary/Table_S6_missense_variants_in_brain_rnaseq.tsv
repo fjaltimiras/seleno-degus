@@ -1,0 +1,22 @@
+gene	population	variant_ieb	variant_cds	ref_matches	chrom	codon	gb1	gb2	gb3	pb1	pb2	pb3	pb4
+Gpx1	Maipu	Gly199Val	Gly199Val	True	chr6	63483030,63483031,63483032	0/4	0/0	0/4	0/3	0/1	0/2	0/3
+Gpx2	Maipu	Ala117Thr	Ala117Thr	True	chr27	16178416,16178415,16178414	0/0	0/0	0/0	0/0	0/0	0/0	0/1
+Gpx3	Maipu	Gly35Ser	Gly35Ser	True	chr11	116510078,116510079,116510080	0/1	0/0	0/0	0/1	0/0	0/1	0/1
+Secisbp2	Bocatoma	Glu794Lys	Glu794Lys	False	chr4								
+Selenof	Maipu	Gly6Glu	Gly6Glu	True	chr21	49240837,49240836,49240835	0/1	0/0	0/0	0/0	0/0	0/1	0/0
+Selenof	Maipu	Arg161Cys	Arg161Cys	True	chr21	49184288,49184287,49184286	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+Selenon	Bocatoma	Ser415Leu	Ser415Leu	True	chr19	17897019,17897020,17897021	0/0	0/1	0/0	0/0	0/1	0/0	0/2
+Selenoo	Bocatoma	Gly260Ser	Gly367Ser	True	chr4	46639133,46639134,46639135	0/1	0/2	0/1	0/4	0/0	0/3	0/1
+Selenoo	Bocatoma	Arg350Thr	Arg457Thr	False	chr4								
+Selenoo	Maipu	Ala21Thr	Ala128Thr	False	chr4								
+Selenoo	Maipu	Arg151His	Arg258His	True	chr4	46637392,46637393,46637394	0/1	2/3	0/2	0/0	0/0	0/1	0/2
+Selenoo	Maipu	Arg361Gln	Arg468Gln	True	chr4	46641021,46641022,46641023	0/4	0/2	0/4	2/4	0/2	4/4	0/0
+Selenop	Maipu	Pro249Ala	Pro267Ala	True	chr23	52402808,52402809,52402810	1/23	0/16	6/14	7/20	3/28	0/21	0/42
+Selenow	Maipu	Val52Ile	Val54Ile	True	chr2	31002325,31002326,31002327	0/3	0/2	0/5	0/1	0/2	0/2	0/1
+Txnrd1	Bocatoma	Gly213Cys	Gly287Cys	True	chr2	152788754,152788755,152788756	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+Txnrd1	Bocatoma	Gly470Arg	Gly544Arg	True	chr2	152800946,152800947,152800948	0/1	0/0	0/0	0/0	0/0	0/0	0/1
+Txnrd1	Maipu	Gly87Ser	Gly161Ser	True	chr2	152781892,152781893,152781894	0/1	0/0	0/0	0/0	0/1	0/0	0/0
+Txnrd1	Maipu	Ala331Thr	Ala405Thr	True	chr2	152792564,152792565,152792566	0/1	0/0	0/0	0/0	0/0	0/0	0/1
+Txnrd2	Maipu	Pro37Leu	Pro37Leu	True	chr20	33343930,33343929,33343928	0/0	0/0	0/0	0/0	0/0	0/1	0/0
+Txnrd2	Maipu	Asp41Asn	Asp41Asn	True	chr20	33343918,33343917,33343916	0/0	0/0	0/0	0/0	0/0	0/1	0/0
+Txnrd2	Maipu	Gly420Arg	Gly420Arg	True	chr20	33295792,33295791,33295790	0/0	0/1	0/0	0/1	0/0	0/0	0/0

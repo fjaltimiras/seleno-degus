@@ -1,0 +1,10 @@
+# SecMarker tRNA-Sec search in Octodon degus genome
+# Tool: cmsearch 1.1.5 with SecMarker tRNAsec_db.cm (Santesmasses et al. 2017 PLoS Comp Biol)
+# Date: 2026-05-25
+# Genome: assembly_final.sorted.headerRenamed.chrAssigned.contamFiltered.fasta
+# 
+# RESULT: tRNA[Ser]Sec identified at chr2:29,337,122-29,337,207 (negative strand)
+# Model: eukaryota | Score: 101.4 bits | E-value: 4.9e-20
+#
+Chromosome	Start	End	Strand	Model	Score_bits	E_value	Label
+chr2	29337122	29337207	-	eukaryota	101.4	4.9e-20	tRNA-Sec (tRNA[Ser]Sec)

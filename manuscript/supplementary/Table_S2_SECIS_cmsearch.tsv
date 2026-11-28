@@ -1,0 +1,43 @@
+gene	prediction	label	chrom	strand	n_exons	secis_dist_nt	model	score_bits	evalue	passes_GA
+Dio1	DIO.4	selenocysteine	chr19	+	4	903	RF00031	36.8	4e-07	yes
+Dio2	DIO.3	selenocysteine	chr27	-	2	4712	RF00031	37.8	2.1e-07	yes
+Dio3	DIO.1	selenocysteine	chr27	+	1	564	RF00031	34.1	2.1e-06	no
+Eefsec	eEFsec.3	pseudo	chr9	-	9					no
+Gpx1	GPX.4	selenocysteine	chr6	+	2	48	RF00031	27.0	0.00019	no
+Gpx2	GPX.7	selenocysteine	chr27	-	2	253	RF00031	25.2	0.00057	no
+Gpx3	GPX.30	selenocysteine	chr11	+	5	314	RF00031	30.6	1.9e-05	no
+Gpx4	GPX.13	selenocysteine	chr3	-	7	49	RF00031	33.1	4e-06	no
+Gpx5	GPX.29	cysteine	chr13	+	4					no
+Gpx6	GPX.28	cysteine	chr13	-	4					no
+Gpx7	GPX.16	cysteine	chr19	+	2					no
+Gpx8	GPX.20	cysteine	chr10	+	2					no
+Msrb1	MSRB.18	selenocysteine	chr20	-	4	397	RF00031	43.4	5.9e-09	yes
+Secisbp2	SBP2.1	homologue	chr4	+	13					no
+Selenof	SELENOF.13	selenocysteine	chr21	-	5	548	RF00031	45.5	1.7e-09	yes
+Selenoh	SELENOH.4	selenocysteine	chr4	-	3					no
+Selenoi	SELENOI.5	selenocysteine	chr12	-	10	1238	RF00031	17.7	0.067	no
+Selenok	SELENOK.15	selenocysteine	chr19	+	4					no
+Selenom	SELENOM.2	selenocysteine	chr20	+	5					no
+Selenon	SELENON.12	selenocysteine	chr19	+	12	958	RF00031	29.0	5.2e-05	no
+Selenoo	SELENOO.1	selenocysteine	chr4	+	9	67	RF00031	21.4	0.0066	no
+Selenop	SELENOP.3	selenocysteine	chr23	+	4	301	RF00031	36.9	3.7e-07	yes
+Selenos	SELENOS.3	unaligned	chr15	+	5	288	RF00031	20.2	0.014	no
+Selenot	SELENOT.9	selenocysteine	chr16	+	5	666	RF00031	38.7	1.2e-07	yes
+Selenov	SELENOW.3	selenocysteine	chr2	+	6	1792	RF00031	37.6	2.4e-07	yes
+Selenow	SELENOW.2	selenocysteine	chr2	+	5	960	RF00031	37.4	2.7e-07	yes
+Txnrd1	TXNRD.10	selenocysteine	chr2	+	14	160	RF00031	24.0	0.0012	no
+Txnrd2	TXNRD.34	selenocysteine	chr20	-	17	1319	RF00031	38.5	1.3e-07	yes
+Txnrd3	TXNRD.20	selenocysteine	chr9	+	16					no
+unassigned	MSRB.1	selenocysteine	chr9	+	1	397	RF00031	43.4	5.9e-09	yes
+unassigned	SELENOF.1	selenocysteine	chr10	+	1	577	RF00031	45.5	1.7e-09	yes
+unassigned	SELENOF.11	selenocysteine	chr5	-	1	548	RF00031	45.5	1.7e-09	yes
+unassigned	SELENOF.2	selenocysteine	chr19	-	1	548	RF00031	44.1	4e-09	yes
+unassigned	SELENOF.5	selenocysteine	chr4	+	1					no
+unassigned	SELENOH.3	selenocysteine	chr4	-	1					no
+unassigned	SELENOK.1	selenocysteine	chr8	+	1					no
+unassigned	SELENOK.4	selenocysteine	chr16	-	1					no
+unassigned	SELENOM.5	selenocysteine	chr19	+	1	583	RF00031	39.2	8.5e-08	yes
+unassigned	SELENOT.1	selenocysteine	chr12	+	1	61	RF00031	38.9	1e-07	yes
+unassigned	SELENOT.2	selenocysteine	chr6	+	2	61	RF00031	38.7	1.2e-07	yes
+unassigned	SELENOT.27	selenocysteine	chr5	+	1	61	RF00031	38.7	1.2e-07	yes
+unassigned	SELENOT.3	selenocysteine	chr13	-	1	64	RF00031	38.7	1.2e-07	yes

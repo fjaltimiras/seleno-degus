@@ -1,0 +1,1108 @@
+%% Selenoprotein genes of Octodon degus - bioRxiv preprint
+%% Compile: tectonic main.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[labelfont=bf,font=small,skip=6pt]{caption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{setspace}
+\usepackage{lineno}
+\usepackage{doi}
+
+\setstretch{1.4}
+\setlength{\emergencystretch}{3em}
+\linenumbers
+\renewcommand\linenumberfont{\normalfont\tiny\color{gray}}
+
+% Items the authors must complete before upload are printed in red.
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+\newcommand{\Od}{\textit{Octodon degus}}
+\newcommand{\Odg}{\textit{O.~degus}}
+
+\title{\Large\bfseries The selenoprotein genes of the degu (\textit{Octodon degus})
+in the chromosome-scale OctDeg2.0 assembly}
+
+\author{%
+Francisco Altimiras\textsuperscript{1,*},
+Dante Travisany\textsuperscript{1},
+Leonardo Pavez\textsuperscript{2},
+José Antonio García\textsuperscript{3}\\[8pt]
+\normalsize
+\textsuperscript{1}Núcleo de Investigación en Data Science, Facultad de Ingeniería y Negocios,\\
+\normalsize Universidad de Las Américas, Santiago, Chile\\
+\normalsize
+\textsuperscript{2}Facultad de Agronomía y Veterinaria, Universidad de Las Américas, Santiago, Chile\\
+\normalsize
+\textsuperscript{3}Facultad de Ingeniería, Pontificia Universidad Católica de Valparaíso, Valparaíso, Chile\\[4pt]
+\normalsize
+\textsuperscript{*}Correspondence: \href{mailto:faltimiras@udla.cl}{faltimiras@udla.cl}}
+
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Selenoproteins carry selenocysteine (Sec), which is inserted at UGA codons
+when the mRNA has a SECIS element in its 3$'$ untranslated region. The degu
+(\Od) is a long-lived, diurnal caviomorph rodent that develops type~2
+diabetes and Alzheimer-like pathology without genetic manipulation, and a
+chromosome-scale assembly (OctDeg2.0) was released in 2026. We searched
+OctDeg2.0 with Selenoprofiles~4.4.9 and assigned each prediction to a gene
+of the OctDeg2.0 annotation. We then searched 5~kb downstream of every gene
+for SECIS elements with Infernal and the Rfam SECIS model, and located the
+tRNA$^{[\mathrm{Ser}]\mathrm{Sec}}$ gene with the SecMarker covariance model.
+The degu genome has 22 Sec-encoding genes on 13 chromosomes, the Cys
+homologs \textit{Gpx5}, \textit{Gpx6}, \textit{Gpx7} and \textit{Gpx8},
+the machinery genes \textit{Secisbp2} and \textit{Eefsec}, and one
+tRNA$^{[\mathrm{Ser}]\mathrm{Sec}}$ gene on chromosome~2
+($E = 4.9\times10^{-20}$). \textit{Gpx6} has a TGT codon at the Sec position
+and no detectable SECIS, as in mouse and rat. \textit{Selenos} was found but
+not resolved, and \textit{Sephs2} was not searched; if both are confirmed the
+degu has 24 selenoproteins, the number reported for mouse and rat.
+Fifteen of the 22 Sec genes carry a SECIS with $E \le 10^{-3}$; none of the
+six Cys homologs and machinery genes has a hit. Selenoprofiles also returned
+13 Sec-labelled hits outside annotated genes, 12 of them single-exon and 9
+with a SECIS. These look like processed retrocopies; a catalogue that took
+the best hit per family would have mistaken two of them for \textit{Selenot}
+and \textit{Msrb1}. Protein sequences
+from one degu each from Maipú and Bocatoma carry 21 missense variants in
+11 of these genes; none falls on a Sec residue. We then aligned seven
+published brain RNA-seq libraries to OctDeg2.0. Every Sec gene had reads,
+\textit{Selenow} and \textit{Selenop} the most, and the \textit{Gpx6} reads
+carry the Cys codon. Five of the putative retrocopies are also transcribed.
+The \textit{Selenop} reading frame extends 14 codons past the prediction
+and has five UGA codons, four of them among its last 15 codons.
+The Maipú variant SELENOP Pro249Ala is present in three of the seven brains.
+\end{abstract}
+
+\noindent\textbf{Keywords:} selenoproteome; selenocysteine; SECIS; \Od;
+genome annotation; retrocopies; glutathione peroxidase
+
+\clearpage
+
+%% ============================================================
+\section{Introduction}
+
+Selenocysteine (Sec) is incorporated at UGA codons that would otherwise end
+translation. Recoding needs a SECIS element, a stem-loop in the
+3$'$~UTR that recruits SECIS-binding protein~2 (SECISBP2), the Sec-specific
+elongation factor EEFSEC and the tRNA$^{[\mathrm{Ser}]\mathrm{Sec}}$
+\citep{Labunskyy2014,Tico2025}. Humans have 25 selenoprotein genes; mouse and
+rat have 24, because in murids \textit{Gpx6} encodes cysteine at the position
+where human GPX6 has Sec \citep{Kryukov2003,Mariotti2012}. Selenoproteome size
+varies between eukaryotic lineages \citep{Lobanov2007,Lobanov2009}, and
+mammals in particular have replaced Sec with Cys in several proteins and lost
+some selenoproteins altogether \citep{Lobanov2008,Mariotti2012}. Loss of SECISBP2 function in people reduces
+the synthesis of most selenoproteins and causes a multisystem disorder
+\citep{Schoenmakers2010}, and in mice \textit{Secisbp2} is required for
+embryonic development \citep{Seeher2014}.
+
+Because UGA is also the stop codon, generic gene-prediction pipelines often
+truncate selenoprotein genes or call them pseudogenes. Ticó and colleagues
+found that Ensembl and NCBI annotate only 85\% and 77\% of vertebrate
+selenoprotein genes correctly \citep{Tico2026}. Selenoprotein genes therefore
+have to be predicted with tools that expect the UGA, such as Selenoprofiles
+\citep{Mariotti2010} or Seblastian \citep{Mariotti2013}, and checked for a
+SECIS element \citep{Santesmasses2020}.
+
+The degu is a diurnal, long-lived rodent from central Chile, used as a model
+in comparative biology and biomedicine \citep{Ardiles2013}. In captivity it
+lives five to seven years, and with age some individuals develop amyloid
+plaques, hyperphosphorylated tau, cataracts and type~2 diabetes
+\citep{Ardiles2013,CuencaBermejo2020,Hurley2018,Hurley2025}. Degu
+amyloid-$\beta$ is 97.5\% identical to the human peptide, and aged wild-type
+animals carry amyloid-$\beta$ deposits, tau and ubiquitin accumulations and
+reactive astrocytes \citep{Inestrosa2005}. The degu peptide aggregates
+\textit{in vitro}, and plaques appear in the anterior brain of captive-born
+animals at about 32 months \citep{Cisternas2018}. In laboratory-bred degus
+amyloid is first found in blood vessel walls and only later in the
+hippocampal parenchyma \citep{vanGroen2011}. Old degus burrow less and show
+neuroinflammation \citep{Deacon2015}, and those with cognitive impairment
+reproduce the main neuropathological features of sporadic Alzheimer's
+disease \citep{Tan2022}. Aged laboratory animals are also less able to tell a
+new conspecific from a familiar one \citep{Bai2026}. The retina ages as well:
+rod bipolar and ganglion cells are lost \citep{Szabadfi2015}, and synaptic
+proteins and microglia change as amyloid-$\beta$ and phosphorylated tau
+accumulate \citep{Chang2020}. Place cells and hippocampal oscillations have
+been recorded in healthy animals \citep{Mugnaini2022}, and forebrain
+plasticity markers have been followed from adolescence into adulthood
+\citep{Garduno2024a}. On the molecular side there is a brain transcriptome
+\citep{Altimiras2017}, a survey of sequence variation across degu genomes
+\citep{Hurley2022}, and evidence that gut microbiome changes go with an
+\textit{Apoe} mutation in degus as in people with Alzheimer's disease
+\citep{Zampieri2024}. Colony management and behavioural methods are published
+\citep{Garduno2024b}, and the degu is now one of the unconventional models
+discussed at meetings on Alzheimer's disease and aging
+\citep{Cogram2024,Alshami2026,Garduno2026}.
+
+The model is not without controversy. Degus born and bred in captivity in
+Germany and France showed no amyloid, tau or $\alpha$-synuclein pathology with
+age \citep{Steffen2016,Bourdenx2017}. Colonies outside Chile descend from a
+few animals exported before 1975 and have little genetic diversity
+\citep{Hurley2025}, and pathology appears later in laboratory-bred than in
+wild-caught animals \citep{vanGroen2011}. Genetic background is therefore a
+likely source of the differences between studies, which is one reason to
+describe gene variation in wild-derived degus.
+
+Oxidative stress is part of both diabetes and neurodegeneration, and several
+selenoproteins (glutathione peroxidases, thioredoxin reductases,
+selenoprotein~P) set the cellular redox state. In the mouse brain all 24
+selenoprotein genes are expressed, many of them mainly in neurons
+\citep{Zhang2008}. In aged degus, andrographolide lowers both amyloid-$\beta$
+burden and markers of lipid peroxidation and protein nitration
+\citep{Lindsay2020}, so redox balance is part of the phenotype of this model. A catalogue of degu selenoprotein genes is a prerequisite for studying
+them in this model. Until 2026 the only reference genome was the fragmented
+short-read OctDeg1.0; the chromosome-scale OctDeg2.0 assembly
+\citep{Chiu2026} makes a complete genome-wide search possible.
+
+Here we report the selenoprotein genes of OctDeg2.0, the evidence for their
+SECIS elements, the Sec-labelled retrocopies that a homology search also
+returns, and the missense variants found in two wild-caught degus. We also
+looked for the transcripts of these genes, and of the retrocopies, in
+published brain RNA-seq data.
+
+%% ============================================================
+\section{Materials and methods}
+
+\subsection{Genome and annotation}
+
+We used the OctDeg2.0 assembly of a male degu built from PacBio HiFi reads
+with hifiasm and scaffolded with Hi-C into 28 autosomes, X and Y
+\citep{Chiu2026}. Our working copy was obtained before submission to
+GenBank. It has 200 sequences and 3,400,334,070~bp; the GenBank version
+(GCA\_062070571.1) has 181 sequences and 3,398,724,158~bp, because 19
+unplaced haplotig scaffolds (1.61~Mb) were removed before release
+\citep{Chiu2026}. The 30 chromosomes are identical in name and length in both
+versions (GenBank CM205853.1--CM205882.1), and none of the loci reported here
+lies on an unplaced scaffold, so all coordinates apply to GCA\_062070571.1
+(BioProject PRJNA1393203).
+Gene names come from a pre-release version of the OctDeg2.0 annotation (April
+2025) produced by the published pipeline: OctDeg1.0 models transferred with
+Liftoff \citep{Shumate2021}, BRAKER3 models and 3$'$~UTRs from peaks2utr. It
+has 26,267 genes, 20,223 of them protein-coding. The final annotation
+described by Chiu et al.\ has 21,696 protein-coding genes; we have not
+compared the two. Selenoprotein gene symbols follow the current nomenclature
+\citep{Gladyshev2016}.
+
+\subsection{Selenoprotein gene prediction}
+
+We ran Selenoprofiles~4.4.9 \citep{Mariotti2010} on the whole assembly with
+the 17 profiles listed here (GPX, TXNRD, DIO, MSRB, SELENOF, SELENOH, SELENOI,
+SELENOK, SELENOM, SELENON, SELENOO, SELENOP, SELENOS, SELENOT, SELENOW,
+eEFsec and SBP2), using BLAST~2.2.26 and exonerate~2.4.0
+\citep{Slater2005}. GeneWise is not available for macOS ARM64, so the run
+used \texttt{-dont\_genewise}; exon boundaries therefore come from exonerate
+alone. Selenoprofiles labels each prediction by the residue aligned to the
+Sec position of the profile (selenocysteine, cysteine, other residues,
+pseudo, unaligned or homologue).
+
+Each prediction was assigned to a gene when its coding exons overlapped an
+annotated gene whose name is a selenoprotein or machinery gene symbol. When
+several predictions overlapped the same gene we kept the one with most
+exons. Predictions that overlapped no such gene were kept as unassigned
+(Supplementary Table~S1). For \textit{Gpx5} and \textit{Gpx6}, which lie next
+to each other, we also checked that the best-matching profile sequence was
+GPX5 and GPX6 respectively, and read the codon at the Sec position from the
+exonerate alignment.
+
+\subsection{SECIS elements}
+
+For every assigned gene and every unassigned Sec-labelled prediction we
+extracted the 5~kb downstream of the 3$'$ end of the predicted coding
+sequence, on the gene strand. These regions were searched with
+\texttt{cmsearch} (Infernal~1.1.5; \citealp{Nawrocki2013}; options
+\texttt{--toponly -E 10}) using the five Rfam SECIS covariance models
+\citep{Kalvari2021}: RF00031 (SECIS\_1) and RF01988--RF01991. We kept the hit
+with the lowest E-value per locus. All hits with $E < 10^{-2}$ came from
+RF00031, whose gathering threshold is 35~bits. We report E-values and treat
+$E \le 10^{-3}$ as good evidence. The four Cys homologs and the two machinery
+genes, which should have no SECIS, were run through the same pipeline as
+negative controls.
+
+\subsection{tRNA\textsuperscript{[Ser]Sec}}
+
+We searched the whole assembly with \texttt{cmsearch} and the
+tRNA$^{[\mathrm{Ser}]\mathrm{Sec}}$ covariance model distributed with
+SecMarker \citep{Santesmasses2017}.
+
+\subsection{Brain RNA-seq}
+
+We reused the brain transcriptome data of \citet{Altimiras2017} (BioProject
+PRJNA326273). These are seven libraries from three-year-old female degus,
+three classed as good burrowers and four as poor burrowers, sequenced on an
+AB SOLiD 5500xl in colour space (Table~\ref{tab:rnaseq}). Runs were downloaded
+with the SRA Toolkit~3.4.1 (\texttt{prefetch}, then \texttt{fastq-dump
+--split-files --dumpcs}). We used only the forward read (F3, 75 colours) as
+single-end data. Reads with more than six uncalled colours were discarded;
+the first one to two million reads of every run are almost entirely uncalled.
+
+Reads were aligned in colour space to the full OctDeg2.0 assembly with
+Bowtie~1.1.2 \citep{Langmead2009}, the last release that supports colour
+space (\texttt{-C -n 2 -l 28 -e 120 --best --strata -m 1}). Requiring a
+single best alignment to the whole genome, rather than to the selenoprotein
+loci alone, keeps reads from retrocopies and paralogs off the parent gene.
+Alignments were sorted and indexed with SAMtools~1.25 \citep{Danecek2021} and
+restricted to 42 regions: the 29 assigned loci and the 13 unassigned
+Sec-labelled predictions, each from 1~kb upstream to 5~kb downstream of the
+predicted coding sequence. For expression we counted, in each library,
+the reads with mapping quality $\ge 1$ that overlap a predicted coding exon
+of the locus, and expressed them as reads per kb of coding sequence per
+million uniquely mapped reads (RPKM). With seven libraries and no
+replicates per condition we did not compare good and poor burrowers.
+Read depth per base over the last \textit{Selenop} exon and the following
+1.2~kb was summed over the libraries. Variants were called jointly over the seven
+samples with BCFtools~1.25 \citep{Danecek2021} (\texttt{mpileup -q 1 -Q 20 -a
+FORMAT/AD,FORMAT/DP}, \texttt{call -m -v}) and kept at QUAL~$\ge 30$. A
+Python script placed each SNV on the predicted coding sequence, translated
+the reference and alternative codons with UGA read as Sec, and recorded the
+distance to the nearest Sec. A genotype counted only at depth $\ge 8$, and a
+variant was retained if it was called in at least two samples or carried at
+least five alternative reads in one.
+
+The Maipú and Bocatoma variants (next section) are numbered on the IEB
+reference proteins, which can start at a different codon from our
+predictions. We moved each variant onto the predicted coding sequence by
+lining up the Sec residues, kept it only when the reference residue then
+matched the variant label, and counted the reads with each base at the
+three codon positions in every library (\texttt{bcftools mpileup}, same
+quality filters, no depth threshold).
+
+\begin{table}[t]
+\centering
+\caption{Brain RNA-seq runs reused from \citet{Altimiras2017} (BioProject
+PRJNA326273; AB SOLiD 5500xl, colour space). Bases are as deposited in SRA.}
+\label{tab:rnaseq}
+\small
+\begin{tabular}{@{}l l l l r@{}}
+\toprule
+Sample & Group & BioSample & SRA run & Bases (Gb) \\
+\midrule
+gb1 & good burrower & SAMN08049577 & SRR6324455 & 3.96 \\
+gb2 & good burrower & SAMN08049578 & SRR6324454 & 1.89 \\
+gb3 & good burrower & SAMN08049579 & SRR6324453 & 2.54 \\
+pb1 & poor burrower & SAMN08049580 & SRR6324452 & 2.98 \\
+pb2 & poor burrower & SAMN08049581 & SRR6324458 & 3.28 \\
+pb3 & poor burrower & SAMN08049582 & SRR6324457 & 2.33 \\
+pb4 & poor burrower & SAMN08049583 & SRR6324456 & 2.60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Missense variants}
+
+The two degus come from the wild-caught populations of central Chile used
+in our earlier work on this model, one from Rinconada de Maipú, 30~km west of
+Santiago, and one from Bocatoma. Animals were trapped as juveniles with
+Sherman-type traps and kept at the Institute of Ecology and Biodiversity
+(IEB), Universidad de Chile, as described by \citet{Deacon2015},
+\citet{Altimiras2017} and \citet{Garduno2024b}; the IEB colony and its legal and ethical framework are
+described by \citet{Hurley2018,Hurley2025}. Capture, transport, housing and
+sampling followed the recommendations of the ethics committee of the Faculty
+of Sciences, Universidad de Chile, Chilean regulations of the Servicio
+Agrícola y Ganadero (SAG) and the recommendations of the Animal Behavior
+Society \citep{Altimiras2017,Garduno2024b}. The variant protein sequences were derived at the
+IEB from the genome of each animal and given to us as protein FASTA files;
+we did not repeat the read mapping or the variant calling. For 11 genes we had a reference protein sequence (with
+U at Sec positions) and one sequence per missense variant, for one
+individual from each locality. For each variant we checked that the residue
+named in the variant label matched the reference, and computed the distance
+in residues to the nearest Sec. We did not predict functional effects.
+
+\subsection{Software and code}
+
+Table~\ref{tab:software} lists the programs and the input data. Scripts,
+result tables and the commands used are at
+\url{https://github.com/fjaltimiras/seleno-degus}. Figures were drawn with
+Matplotlib~3.11 directly from the result tables.
+
+\begin{table}[t]
+\centering
+\caption{Input data and software.}
+\label{tab:software}
+\small
+\begin{tabular}{@{}p{0.30\linewidth} p{0.64\linewidth}@{}}
+\toprule
+Item & Version, identifier and use \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Input data}}\\
+OctDeg2.0 assembly & GCA\_062070571.1, chromosomes CM205853.1--CM205882.1,
+BioProject PRJNA1393203 \citep{Chiu2026}; all searches \\
+OctDeg2.0 annotation & pre-release, April 2025 \citep{Chiu2026}; gene
+names \\
+Brain RNA-seq & PRJNA326273, SRR6324452--SRR6324458 \citep{Altimiras2017};
+expression and variants \\
+Rfam SECIS models & RF00031, RF01988--RF01991 \citep{Kalvari2021} \\
+tRNA$^{[\mathrm{Ser}]\mathrm{Sec}}$ model & from SecMarker
+\citep{Santesmasses2017} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Software}}\\
+Selenoprofiles & 4.4.9, \texttt{-dont\_genewise} \citep{Mariotti2010};
+gene prediction \\
+BLAST & 2.2.26; profile search within Selenoprofiles \\
+exonerate & 2.4.0 \citep{Slater2005}; gene structure \\
+Infernal (\texttt{cmsearch}) & 1.1.5 \citep{Nawrocki2013}; SECIS and
+tRNA$^{[\mathrm{Ser}]\mathrm{Sec}}$ \\
+SRA Toolkit & 3.4.1; download and colour-space FASTQ \\
+Bowtie & 1.1.2 \citep{Langmead2009}; colour-space alignment \\
+SAMtools, BCFtools & 1.25 \citep{Danecek2021}; BAM handling, variant
+calling \\
+Python, Matplotlib & 3.14, 3.11; variant annotation and figures \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ============================================================
+\section{Results}
+
+\subsection{A catalogue of 22 Sec-encoding genes}
+
+Selenoprofiles returned 74 predictions. Twenty-nine overlap an annotated
+selenoprotein or machinery gene (Table~\ref{tab:catalog},
+Figure~\ref{fig:ideogram}). Twenty-two of them have Sec aligned to the Sec
+position of the profile: \textit{Gpx1}--\textit{4}, \textit{Txnrd1}--\textit{3},
+\textit{Dio1}--\textit{3}, \textit{Msrb1}, and \textit{Selenof}, \textit{h},
+\textit{i}, \textit{k}, \textit{m}, \textit{n}, \textit{o}, \textit{p},
+\textit{t}, \textit{v} and \textit{w}. These 22 genes lie on 13 of the 30
+chromosomes; chromosome~19 has four (\textit{Selenon}, \textit{Dio1},
+\textit{Selenok} and the Cys homolog \textit{Gpx7}).
+
+Selenoprofiles has no SELENOV profile. \textit{Selenov} was recovered by the
+SELENOW profile as a six-exon Sec gene on chromosome~2 (22.99~Mb), at the
+locus the annotation calls \textit{Selenov}, 8~Mb from \textit{Selenow}.
+
+The prediction at the annotated \textit{Selenos} locus (chromosome~15) is
+labelled \textit{unaligned}: it covers five exons but not the C-terminal Sec
+codon, so we list \textit{Selenos} as unresolved. \textit{Sephs2} is not among
+the 17 profiles and was not searched; in placental mammals it is an
+intronless gene that replaced the ancestral multi-exon copy
+\citep{Mariotti2012,Mariotti2015}.
+
+The selenoprotein~P gene (\textit{Selenop}, chromosome~23) is only partly
+predicted. The alignment covers 33\% of the profile and contains a single
+Sec, near the N terminus, and the prediction ends at a UGA codon. The genomic
+sequence and the brain reads show that the reading frame goes on past that
+point (see \emph{Brain transcripts} below).
+
+\begin{longtable}{@{}l l r r c r l l@{}}
+\caption{Selenoprotein and machinery genes of \Od{} (OctDeg2.0).
+Coordinates are those of the Selenoprofiles prediction (GenBank chromosome
+accessions CM205853.1--CM205882.1). Label: residue aligned to the profile
+Sec position. SECIS: E-value of the best Rfam hit within 5~kb downstream;
+--, no hit at $E \le 10$.}
+\label{tab:catalog}\\
+\toprule
+Gene & Chr & Start & End & Str & Exons & Label & SECIS $E$ \\
+\midrule
+\endfirsthead
+\toprule
+Gene & Chr & Start & End & Str & Exons & Label & SECIS $E$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{8}{@{}l}{\textit{Sec-encoding}}\\
+\textit{Gpx1}    & 6  & 63,482,220  & 63,483,041  & $+$ & 2  & Sec & $1.9\times10^{-4}$ \\
+\textit{Gpx2}    & 27 & 16,178,192  & 16,180,783  & $-$ & 2  & Sec & $5.7\times10^{-4}$ \\
+\textit{Gpx3}    & 11 & 116,506,419 & 116,512,407 & $+$ & 5  & Sec & $1.9\times10^{-5}$ \\
+\textit{Gpx4}    & 3  & 123,374,308 & 123,376,425 & $-$ & 7  & Sec & $4.0\times10^{-6}$ \\
+\textit{Txnrd1}  & 2  & 152,724,614 & 152,805,905 & $+$ & 14 & Sec & $1.2\times10^{-3}$ \\
+\textit{Txnrd2}  & 20 & 33,291,236  & 33,348,521  & $-$ & 17 & Sec & $1.3\times10^{-7}$ \\
+\textit{Txnrd3}  & 9  & 82,114,456  & 82,160,943  & $+$ & 16 & Sec & -- \\
+\textit{Dio1}    & 19 & 56,704,879  & 56,720,350  & $+$ & 4  & Sec & $4.0\times10^{-7}$ \\
+\textit{Dio2}    & 27 & 27,049,518  & 27,058,045  & $-$ & 2  & Sec & $2.1\times10^{-7}$ \\
+\textit{Dio3}    & 27 & 50,406,406  & 50,407,320  & $+$ & 1  & Sec & $2.1\times10^{-6}$ \\
+\textit{Msrb1}   & 20 & 36,468,079  & 36,472,198  & $-$ & 4  & Sec & $5.9\times10^{-9}$ \\
+\textit{Selenof} & 21 & 49,184,280  & 49,240,852  & $-$ & 5  & Sec & $1.7\times10^{-9}$ \\
+\textit{Selenoh} & 4  & 53,053,938  & 53,054,682  & $-$ & 3  & Sec & -- \\
+\textit{Selenoi} & 12 & 90,455,204  & 90,492,287  & $-$ & 10 & Sec & $6.7\times10^{-2}$ \\
+\textit{Selenok} & 19 & 87,416,215  & 87,422,880  & $+$ & 4  & Sec & -- \\
+\textit{Selenom} & 20 & 25,465,616  & 25,468,133  & $+$ & 5  & Sec & -- \\
+\textit{Selenon} & 19 & 17,885,953  & 17,900,070  & $+$ & 12 & Sec & $5.2\times10^{-5}$ \\
+\textit{Selenoo} & 4  & 46,631,769  & 46,642,052  & $+$ & 9  & Sec & $6.6\times10^{-3}$ \\
+\textit{Selenop} & 23 & 52,394,563  & 52,403,152  & $+$ & 4  & Sec\textsuperscript{a} & $3.7\times10^{-7}$ \\
+\textit{Selenot} & 16 & 53,892,320  & 53,910,982  & $+$ & 5  & Sec & $1.2\times10^{-7}$ \\
+\textit{Selenov} & 2  & 22,989,373  & 22,991,296  & $+$ & 6  & Sec\textsuperscript{b} & $2.4\times10^{-7}$ \\
+\textit{Selenow} & 2  & 31,000,319  & 31,002,522  & $+$ & 5  & Sec & $2.7\times10^{-7}$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Unresolved}}\\
+\textit{Selenos} & 15 & 67,281,796  & 67,289,379  & $+$ & 5  & unaligned & $1.4\times10^{-2}$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Cys homologs}}\\
+\textit{Gpx5}    & 13 & 119,325,509 & 119,328,056 & $+$ & 4  & Cys (TGC) & -- \\
+\textit{Gpx6}    & 13 & 119,306,075 & 119,309,150 & $-$ & 4  & Cys (TGT) & -- \\
+\textit{Gpx7}    & 19 & 55,390,526  & 55,392,837  & $+$ & 2  & Cys & -- \\
+\textit{Gpx8}    & 10 & 94,991,904  & 94,995,257  & $+$ & 2  & Cys & -- \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Sec machinery}}\\
+\textit{Secisbp2} & 4 & 95,430,968  & 95,469,782  & $+$ & 13 & homologue & -- \\
+\textit{Eefsec}   & 9 & 80,488,958  & 80,714,112  & $-$ & 9  & pseudo\textsuperscript{c} & -- \\
+tRNA$^{[\mathrm{Ser}]\mathrm{Sec}}$ & 2 & 29,337,122 & 29,337,207 & $-$ & -- & SecMarker & -- \\
+\end{longtable}
+{\small \textsuperscript{a}Partial prediction (33\% of the profile), one Sec
+aligned; the open reading frame continues for 14 codons beyond the
+prediction, to 52,403,197, with five UGA codons in all (Figure~\ref{fig:rnaseq}b). \textsuperscript{b}Found with the SELENOW profile.
+\textsuperscript{c}Label given by Selenoprofiles run without GeneWise; the
+locus matches the annotated \textit{Eefsec} gene and was not curated by
+hand.\par}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_ideogram.pdf}
+\caption{\textbf{The degu has 22 Sec-encoding genes spread over 13
+chromosomes and shares the Cys form of GPX6 with mouse and rat.}
+(a) Location of each locus in OctDeg2.0. Bars are chromosomes drawn to scale
+(scale bar, 50~Mb); markers sit at the midpoint of the Selenoprofiles
+prediction or, for tRNA$^{[\mathrm{Ser}]\mathrm{Sec}}$, of the SecMarker hit.
+Markers less than 1.8~mm apart are stacked; leader lines connect each marker
+to its label. Teal triangles below the bars are Sec-labelled predictions that
+overlap no annotated selenoprotein gene. (b) Residue at the Sec position in
+human, mouse, rat \citep{Kryukov2003} and degu (this study). The cladogram
+shows topology only. The framed column is GPX6. Numbers on the right count
+Sec-encoding genes; for the degu, +2 are \textit{Selenos} (found, not
+resolved) and \textit{Sephs2} (not searched).}
+\label{fig:ideogram}
+\end{figure}
+
+\subsection{The Sec machinery}
+
+The tRNA$^{[\mathrm{Ser}]\mathrm{Sec}}$ gene is on chromosome~2
+(29,337,122--29,337,207, minus strand; 101.4~bits, $E = 4.9\times10^{-20}$).
+The next best hits score 46--49~bits ($E \ge 1.7\times10^{-5}$), which is
+what other tRNA genes give against this model. \textit{Secisbp2} is a 13-exon gene on
+chromosome~4; a second SBP2-like prediction on chromosome~8 overlaps the
+paralog \textit{Secisbp2l}. The \textit{Eefsec} prediction (chromosome~9) spans
+the whole annotated gene, 225~kb, but Selenoprofiles labelled it
+\textit{pseudo}. EEFSEC is needed for Sec insertion and the label probably
+reflects an exon-boundary error in the exonerate alignment, which was run
+without GeneWise. We have not curated it.
+
+\subsection{\textit{Gpx6} encodes cysteine}
+
+\textit{Gpx5} and \textit{Gpx6} lie 16~kb apart on chromosome~13, on opposite
+strands. Both predictions have cysteine at the Sec position: the codon is TGC
+in \textit{Gpx5} and TGT in \textit{Gpx6}. The best-matching profile
+sequences are dog GPX5 and pig GPX6, which agrees with the annotation. We
+found no SECIS within 5~kb downstream of either gene, or of \textit{Gpx7} and
+\textit{Gpx8}. In this respect the degu matches mouse and rat, where GPX6 has
+Cys, and differs from human, where GPX6 has Sec \citep{Kryukov2003}.
+
+\subsection{SECIS elements}
+
+Fifteen of the 22 Sec genes have a SECIS hit with $E \le 10^{-3}$, and nine
+pass the Rfam gathering threshold (Figure~\ref{fig:secis}a; Supplementary
+Table~S2). Three more have weaker hits (\textit{Txnrd1}, $1.2\times10^{-3}$;
+\textit{Selenoo}, $6.6\times10^{-3}$; \textit{Selenoi}, $6.7\times10^{-2}$).
+Four have none: \textit{Selenoh}, \textit{Selenok}, \textit{Selenom} and
+\textit{Txnrd3}. All four are known selenoproteins in other mammals, so we
+take this as a limit of the single SECIS model, not as evidence that the
+degu genes lack a SECIS. The six genes that should have no SECIS (four Cys
+homologs and two machinery genes) gave no hit even at $E \le 10$. The SECIS
+lies 48 to 4,712~nt downstream of the coding sequence; the longest distance
+is for \textit{Dio2}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_secis.pdf}
+\caption{\textbf{Most Sec genes, and most Sec-labelled retrocopies, carry a
+SECIS element; the Cys homologs and machinery genes do not.}
+(a) Best hit of the Rfam SECIS models (cmsearch) in the 5~kb downstream of
+each predicted coding sequence, as $-\log_{10}$ of the E-value; the dashed
+line marks $E = 10^{-3}$. Cys homologs and machinery genes serve as negative
+controls. (b) The same score against the number of coding exons in the
+prediction (log scale), for the annotated genes in (a) and the 13 Sec-labelled
+predictions that overlap no annotated selenoprotein gene. Loci without a hit
+are plotted at 0; points that share a value are spread horizontally. The
+shaded area is $E > 10^{-3}$.}
+\label{fig:secis}
+\end{figure}
+
+\subsection{Sec-labelled retrocopies}
+
+Forty-five predictions overlap no annotated selenoprotein gene. Most are
+labelled \textit{pseudo}, \textit{cysteine} or \textit{unaligned}; twelve of
+the thirteen unassigned \textit{pseudo} predictions belong to the SELENOK
+family. Thirteen,
+however, are labelled \textit{selenocysteine}
+(Figure~\ref{fig:secis}b): four SELENOF, four SELENOT, two SELENOK and one
+each of SELENOH, SELENOM and MSRB. Twelve of them are single-exon, and nine
+carry a SECIS with $E < 10^{-6}$. An intronless copy that keeps both the
+UGA and the downstream SECIS is what a processed retrocopy of the mRNA looks
+like. Two of these loci are annotated as \textit{Selenot-dl1} and
+\textit{Selenok-dl1}.
+
+These copies are easy to mistake for the parent gene. Had we taken the
+highest-ranked Sec hit of each family without checking the annotation, the
+catalogue would have listed a two-exon SELENOT copy on chromosome~6 (with an
+intron of almost 97~kb) as \textit{Selenot}, the single-exon MSRB copy on
+chromosome~9 as \textit{Msrb1}, and the single-exon \textit{Gpx7-l1} on
+chromosome~16 as \textit{Gpx5}. Five of the thirteen copies, including the
+MSRB copy, have reads in the brain (see \emph{Brain transcripts}).
+
+\subsection{Missense variants in two wild degus}
+
+The two individuals carry 21 missense variants in 11 genes: 15 in the
+Maipú degu and 6 in the Bocatoma degu (Figure~\ref{fig:variants};
+Supplementary Table~S3). No variant changes a Sec residue. The closest
+are Ser415Leu in SELENON, 13 residues from Sec428 (Bocatoma), and Gly470Arg
+in TXNRD1, 28 residues from the C-terminal Sec498 (Bocatoma). SECISBP2
+Glu794Lys (Bocatoma) is in the C-terminal part of the protein.
+In one case the label does not match the reference: the Bocatoma
+\textit{Selenoo} variant is called Arg350Thr, but position 350 of the
+reference is alanine. With one individual per locality these data describe
+variation that exists; they say nothing about allele frequencies or
+differences between populations.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_variants.pdf}
+\caption{\textbf{None of the 21 missense variants found in two wild degus
+falls on a Sec residue.}
+(a) Variants on the reference proteins (one-letter code). Bars are drawn to
+protein length; blue diamonds mark Sec residues (U) with their position.
+Filled circles, Maipú individual; open triangles, Bocatoma individual. The
+asterisk marks R350T in SELENOO, whose reference residue is Ala; a dagger
+marks variants with at least two supporting reads in one brain RNA-seq
+library (Figure~\ref{fig:rnaseq}c; Supplementary Table~S6). (b) Distance
+in residues from each variant to the nearest Sec of the same protein (log
+scale), on the rows of (a); the two closest variants are labelled. SECISBP2
+has no Sec. Data in Supplementary Table~S3.}
+\label{fig:variants}
+\end{figure}
+
+\subsection{Brain transcripts}
+
+Between 3.1 and 5.5 million reads per library (20--29\% of the reads kept
+after filtering) aligned to a single place in the genome, 31.7 million in
+all. Every one of the 22 Sec genes had reads on its predicted coding exons
+in at least three of the seven libraries (Figure~\ref{fig:rnaseq}a;
+Supplementary Table~S4). \textit{Selenow} (median 78 RPKM) and
+\textit{Selenop} (44) had the most, followed by \textit{Gpx4} (19) and
+\textit{Selenom} (15). The deiodinases and \textit{Gpx2} had the fewest
+(\textit{Dio3}, six reads in three libraries; \textit{Gpx2}, six in four;
+\textit{Dio1}, eight in five), and \textit{Txnrd3}, \textit{Selenov} and
+\textit{Selenoh} were below 1~RPKM. \textit{Secisbp2} (285 reads) and
+\textit{Eefsec} (135 reads) were detected in all seven libraries; the
+\textit{pseudo} label of the \textit{Eefsec} prediction is therefore
+unlikely to mean a dead gene. \textit{Selenos} (74 reads) was also
+expressed.
+
+\textit{Gpx6} had 57 reads in the seven libraries. Five reads cover its
+Sec-position codon, and all five read TGT (Cys); none has TGA.
+
+The last \textit{Selenop} exon is well covered (about 100 reads per base
+summed over the libraries; Figure~\ref{fig:rnaseq}b). The prediction stops
+at a UGA codon (chr23:52,403,150--52,403,152), but the reading frame goes on
+for 14 more codons, three of them UGA, before a UAA at
+52,403,195--52,403,197. Reads cover this stretch at the same depth, and no
+read shows a base other than the reference at any of the four UGA codons.
+The 3$'$~UTR, with the SECIS 301~nt downstream, is covered as well. The degu
+SELENOP open reading frame is therefore 395 codons long with five in-frame
+UGA codons: Sec77 near the N terminus and four in the last 15 codons
+(positions 381, 383, 390 and 392). RNA-seq cannot show which of these UGA
+are read as Sec.
+
+Five of the 13 Sec-labelled retrocopies had reads in at least five
+libraries: the SELENOF copies on chromosomes~10 (38 reads) and 4 (13), the
+SELENOK copies on chromosomes~8 (24) and 16 (14), and the MSRB copy on
+chromosome~9 (25 reads, more than the 14 on \textit{Msrb1} itself).
+Of these 114 reads, 102 (89\%) match the copy with at most one
+mismatch. Because only reads with a single best placement were kept, these
+reads fit the copy better than the parent gene. Two other copies had two
+reads each and six had none.
+
+The joint calling found 22 single-nucleotide differences from the reference
+in coding sequence, eight of which passed the filters (Supplementary
+Table~S5). Four are synonymous. The four missense changes
+are SELENOW Gln88Arg, SELENOO His278Arg, SELENOP His260Arg and SELENOP
+Pro267Ala. The first three have the alternative allele in almost every
+covered library (allele frequency 0.92--1.00), and at all three the IEB
+reference protein of the previous section already has Arg. At these sites
+the brains and the IEB reference agree with each other and differ from
+OctDeg2.0. The individual sequenced for OctDeg2.0 probably carries the less
+common allele, or the assembly has an error there. SELENOP Pro267Ala is the
+Maipú variant Pro249Ala, numbered on our longer prediction. Reads with the
+Ala codon are present in three brains: gb3 (6 of 14 reads), pb1 (7 of 20) and pb2
+(3 of 28) (Figure~\ref{fig:rnaseq}c; Supplementary Table~S6). Two other Maipú
+variants appear at low depth: SELENOO Arg361Gln in pb1 (2 of 4 reads) and
+pb3 (4 of 4), and SELENOO Arg151His in gb2 (2 of 3). The remaining Maipú
+and Bocatoma variants had no supporting read, but most of these sites have
+fewer than five reads. Three variants could not be placed on our
+predictions: SECISBP2 Glu794Lys, SELENOO Ala21Thr and the mislabelled
+SELENOO Arg350Thr.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_rnaseq.pdf}
+\caption{\textbf{Selenoprotein genes, five retrocopies and the extended
+\textit{Selenop} reading frame are transcribed in the degu brain.}
+Seven brain RNA-seq libraries (\citealp{Altimiras2017}; Table~\ref{tab:rnaseq}),
+reads with a single best alignment to OctDeg2.0.
+(a) Reads per kb of predicted coding sequence per million mapped reads.
+Small grey dots are the seven libraries, the large marker is their median
+and the line their range. Values of zero are drawn in the shaded column.
+Rows are sorted by median. (b) Read depth summed over the libraries
+across the last coding exon of \textit{Selenop} and 1~kb downstream, in kb
+from the end of the Selenoprofiles prediction. Dark blue, predicted exon;
+light blue, the 14 further codons up to the UAA stop; black ticks, the four
+UGA codons at the 3$'$ end of the reading frame; orange, start of the Rfam
+SECIS hit. (c) Reads with the Pro (CCT) or Ala (GCT) codon at SELENOP
+residue 249 (Maipú variant Pro249Ala; residue 267 of our prediction) in
+each library; numbers are Ala reads out of all reads. gb, good burrowers;
+pb, poor burrowers. Data in Supplementary Tables~S4 and S6.}
+\label{fig:rnaseq}
+\end{figure}
+
+\subsection{Comparison with human, mouse and rat}
+
+Figure~\ref{fig:ideogram}b sets the degu genes against the human, mouse and
+rat selenoproteomes \citep{Kryukov2003}. Every gene that is Sec-encoding in
+mouse and rat and was searched here is Sec-encoding in the degu. The only
+difference from human is \textit{Gpx6}, where the degu sides with the
+murids.
+
+%% ============================================================
+\section{Discussion}
+
+The degu genome encodes the selenoproteins expected for a rodent. Twenty-two
+genes are confirmed, \textit{Selenos} is present but unresolved, and
+\textit{Sephs2} remains to be searched; if both are Sec-encoding, as in
+mouse and rat \citep{Kryukov2003}, the total is 24, the same as
+mouse and rat. One tRNA$^{[\mathrm{Ser}]\mathrm{Sec}}$ gene and the
+\textit{Secisbp2} and \textit{Eefsec} loci complete the insertion machinery.
+Gene content does not settle how much selenium an animal uses. The naked mole
+rat, another long-lived rodent, has a standard set of selenoprotein genes but
+expresses very little GPx1 \citep{Kasaikina2011}, so expression data are
+needed before saying anything about selenoprotein activity in the degu. The
+brain data are a first step. Every Sec gene is transcribed in the degu brain,
+as in the mouse brain \citep{Zhang2008}, and the machinery genes
+\textit{Secisbp2} and \textit{Eefsec} are expressed in every library. In the
+degu brain \textit{Gpx1} is not low: it ranks sixth of the 22 Sec genes.
+
+The \textit{Selenop} result changes the picture given by the prediction
+alone. Human and mouse SELENOP have ten Sec, one in the N-terminal domain
+and the rest in a C-terminal domain that delivers selenium to other tissues
+\citep{Labunskyy2014}. The degu reading frame has five UGA codons, four of
+them packed into its last 15 codons. The region before them, where the other
+species carry most of their Sec, is rich in Cys and His but has no UGA. If
+all five UGA are read as Sec, degu SELENOP carries half the Sec of the
+human and mouse proteins. That would mean less selenium per molecule for
+transport. Whether this holds needs the full protein, or at least other
+caviomorph sequences, and a second SECIS search, because SELENOP
+normally has two SECIS elements and we found one.
+
+\textit{Gpx6} is the one gene that separates rodents from humans, and the
+degu has the murid form: a cysteine codon at the Sec position and no SECIS
+that the Rfam model can find. Caviomorphs and murids belong to different
+rodent suborders. The shared Cys could come from a single change before they
+split, or from two independent changes. Sec--Cys exchanges are rare in
+vertebrate selenoproteins \citep{Castellano2009}, but GPx6 is an exception:
+it lost Sec several times independently in placental mammals
+\citep{Mariotti2012}, so the second explanation is plausible; telling these apart needs the
+\textit{Gpx6} sequences of other rodent lineages, such as squirrels and
+guinea pig, and of the lagomorphs.
+
+The retrocopies matter for anyone annotating selenoproteins in a new genome.
+A copy that keeps the UGA and the SECIS scores as well as the real gene in a
+homology search, and sometimes better, because it is a contiguous ORF. The
+best hit per family would have included two of them. Checking each hit
+against the gene models of the assembly, and preferring multi-exon hits at annotated loci,
+removed the error. The brain reads add a warning: five copies are
+transcribed, and the MSRB copy that would have stood in for \textit{Msrb1}
+has more reads than \textit{Msrb1}. Expression is therefore not enough to
+tell a parent gene from its retrocopy. We do not know whether these
+transcripts are translated. A transcribed copy with a UGA and a SECIS could
+in principle make a selenoprotein, and if not, it may still compete for the
+insertion machinery.
+This is the same class of problem that Ticó et al.\ describe for public
+databases \citep{Tico2026}, seen from the other side. Conserved selenoprotein
+pseudogenes had already been reported across vertebrates \citep{Mariotti2012}.
+
+The variants are a starting point. Only two individuals were sequenced, and
+none of the 21 variants touches a Sec residue. SELENON Ser415Leu and TXNRD1
+Gly470Arg are the closest to the active site and are the obvious candidates
+if functional work is planned. That no variant hits a Sec fits the strong
+purifying selection measured on Sec sites in vertebrates
+\citep{Castellano2009}, although two individuals cannot test it. The brain
+data show that at least one of these variants is not private to the Maipú
+animal. Reads carrying SELENOP Pro249Ala are present in three of the seven brains, and
+two SELENOO variants have supporting reads at low depth. The brains also
+point to three sites where the reference assembly carries the less common
+allele (SELENOW residue 88, SELENOO 278 and SELENOP 260). These sites are
+worth checking before OctDeg2.0 is used as the reference for
+genotyping. Genome data
+from more degus \citep{Hurley2022} would be needed before any link to redox
+phenotypes, diabetes or neurodegeneration can be examined. Such links have
+been sought for genes of Alzheimer's disease: single-nucleotide variants in
+\textit{App}, \textit{Bace1}, \textit{Mapt}, \textit{Psen1}, \textit{Psen2},
+\textit{Grn} and \textit{Sorl1} were found in a population of 150 degus, and
+some were associated with behavioural performance \citep{Mugnaini2020}.
+
+These questions matter for the use of the degu as a model. Wild-caught and
+outbred animals develop amyloid and tau pathology, whereas some captive-bred
+colonies do not \citep{Inestrosa2005,Cisternas2018,Steffen2016,Bourdenx2017},
+and the difference has been attributed in part to the narrow genetic base of
+colonies outside Chile \citep{Hurley2025}. If oxidative stress contributes to
+the phenotype \citep{Lindsay2020}, variation in selenoprotein genes is one of
+the places to look for differences between individuals and colonies. The
+catalogue presented here gives the coordinates needed to genotype these genes
+in the animals already studied for behaviour, brain pathology and retinal
+aging \citep{Tan2022,Chang2020,Bai2026}.
+
+\subsection{Limitations}
+
+Selenoprofiles ran without GeneWise, so some exon boundaries may be wrong;
+the \textit{pseudo} label on \textit{Eefsec} and the partial \textit{Selenop}
+are probably consequences. The \textit{Selenop} frame was extended by
+reading on from the predicted end, not by a new prediction, so an
+unpredicted downstream exon cannot be ruled out, although the coverage
+drops to zero about 0.8~kb past the stop. We used a pre-release annotation to name genes.
+The SECIS search used covariance models only. Four Sec genes gave no hit, and
+SECISearch3 or Seblastian \citep{Mariotti2013} would likely recover more. The only transcript
+data are seven brain libraries of short colour-space reads
+\citep{Altimiras2017}. Only a quarter of the reads align uniquely, and the
+weakly expressed genes have a handful of reads each, so most of the IEB
+variant sites could not be tested and the \textit{Gpx6} codon rests on five
+reads. The seven animals come from one study and are not a population
+sample. The 29 RNA-seq libraries released with OctDeg2.0 \citep{Chiu2026}
+span more tissues and could confirm the gene models, the \textit{Selenop}
+frame and the retrocopy transcripts. The variant data come from two individuals.
+
+%% ============================================================
+\section*{Data availability}
+
+OctDeg2.0 is available from GenBank (GCA\_062070571.1; BioProject
+PRJNA1393203). The brain RNA-seq reads are in SRA under BioProject
+PRJNA326273 (runs SRR6324452--SRR6324458). Supplementary Tables S1 (all Selenoprofiles predictions and
+their overlaps), S2 (SECIS hits), S3 (variants), S4 (brain reads per
+locus), S5 (coding SNVs called from the brain RNA-seq) and S6 (Maipú and
+Bocatoma variants in the brain reads) are provided as tab-separated files, and the scripts are at
+\url{https://github.com/fjaltimiras/seleno-degus}.
+
+\section*{Competing interests}
+
+The authors declare no competing interests.
+
+%% ============================================================
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+
+\bibitem[Alshami et al.(2026)]{Alshami2026}
+Alshami J, Wu G, Garduño BM, et al.
+Meeting report for the Second International Conference on Unconventional
+Animal Models of Alzheimer's Disease and Aging (UAMAA 2026).
+\textit{Alzheimers Dement (N Y)}. 2026;12:e70281. \doi{10.1002/trc2.70281}
+
+\bibitem[Altimiras et al.(2017)]{Altimiras2017}
+Altimiras F, Uszczynska-Ratajczak B, Camara F, et al.
+Brain transcriptome sequencing of a natural model of Alzheimer's disease.
+\textit{Front Aging Neurosci}. 2017;9:64. \doi{10.3389/fnagi.2017.00064}
+
+\bibitem[Ardiles et al.(2013)]{Ardiles2013}
+Ardiles AO, Ewer J, Acosta ML, et al.
+\textit{Octodon degus} (Molina 1782): a model in comparative biology and
+biomedicine. \textit{Cold Spring Harb Protoc}. 2013;2013:312--318.
+\doi{10.1101/pdb.emo071357}
+
+\bibitem[Bai et al.(2026)]{Bai2026}
+Bai H, Liu Y, Seluanov A, Gorbunova V.
+Age-associated behavioral alterations in laboratory-housed \textit{Octodon
+degus}. \textit{Biology (Basel)}. 2026;15:1352.
+\doi{10.3390/biology15161352}
+
+\bibitem[Bourdenx et al.(2017)]{Bourdenx2017}
+Bourdenx M, Dovero S, Thiolat ML, Bezard E, Dehay B.
+Lack of spontaneous age-related brain pathology in \textit{Octodon degus}: a
+reappraisal of the model. \textit{Sci Rep}. 2017;7:45831.
+\doi{10.1038/srep45831}
+
+\bibitem[Castellano et al.(2009)]{Castellano2009}
+Castellano S, Andrés AM, Bosch E, et al.
+Low exchangeability of selenocysteine, the 21st amino acid, in vertebrate
+proteins. \textit{Mol Biol Evol}. 2009;26:2031--2040.
+\doi{10.1093/molbev/msp109}
+
+\bibitem[Chang et al.(2020)]{Chang2020}
+Chang LY, Ardiles AO, Tapia-Rojas C, et al.
+Evidence of synaptic and neurochemical remodeling in the retina of aging
+degus. \textit{Front Neurosci}. 2020;14:161. \doi{10.3389/fnins.2020.00161}
+
+\bibitem[Chiu et al.(2026)]{Chiu2026}
+Chiu JH, Zemke NR, Gao X, Garduño BM, Yang B, Oakes ML, Bartosik WM, Wong K,
+Pezo-Valderrama P, Xie Y, Urra C, Macias-Velasco JF, Tomlinson C, Cogram P,
+Xu X, Ren B.
+Chromosome-scale genome assembly and annotation of \textit{Octodon degus}.
+\textit{Genome Res}. 2026. \doi{10.1101/gr.281858.126}
+
+\bibitem[Cisternas et al.(2018)]{Cisternas2018}
+Cisternas P, Zolezzi JM, Lindsay C, et al.
+New insights into the spontaneous human Alzheimer's disease-like model
+\textit{Octodon degus}: unraveling amyloid-$\beta$ peptide aggregation and
+age-related amyloid pathology. \textit{J Alzheimers Dis}. 2018;66:1145--1163.
+\doi{10.3233/JAD-180729}
+
+\bibitem[Cogram et al.(2024)]{Cogram2024}
+Cogram P, Garduño BM, Ren B, Xu X.
+First International Conference on Unconventional Animal Models of
+Alzheimer's Disease and Aging. \textit{J Alzheimers Dis}. 2024;98:333--336.
+\doi{10.3233/JAD-249004}
+
+\bibitem[Cuenca-Bermejo et al.(2020)]{CuencaBermejo2020}
+Cuenca-Bermejo L, Pizzichini E, Gonzalez-Cuello AM, De Stefano ME,
+Fernandez-Villalba E, Herrero MT.
+\textit{Octodon degus}: a natural model of multimorbidity for ageing research.
+\textit{Ageing Res Rev}. 2020;64:101204. \doi{10.1016/j.arr.2020.101204}
+
+\bibitem[Danecek et al.(2021)]{Danecek2021}
+Danecek P, Bonfield JK, Liddle J, et al.
+Twelve years of SAMtools and BCFtools.
+\textit{GigaScience}. 2021;10:giab008. \doi{10.1093/gigascience/giab008}
+
+\bibitem[Deacon et al.(2015)]{Deacon2015}
+Deacon RM, Altimiras FJ, Bazan-Leon EA, et al.
+Natural AD-like neuropathology in \textit{Octodon degus}: impaired burrowing
+and neuroinflammation. \textit{Curr Alzheimer Res}. 2015;12:314--322.
+\doi{10.2174/1567205012666150324181652}
+
+\bibitem[Garduño et al.(2024a)]{Garduno2024a}
+Garduño BM, Hanni P, Hays C, et al.
+How the forebrain transitions to adulthood: developmental plasticity markers
+in a long-lived rodent reveal region diversity and the uniqueness of
+adolescence. \textit{Front Neurosci}. 2024;18:1365737.
+\doi{10.3389/fnins.2024.1365737}
+
+\bibitem[Garduño et al.(2024b)]{Garduno2024b}
+Garduño BM, Holmes TC, Deacon RMJ, Xu X, Cogram P.
+\textit{Octodon degus} laboratory colony management principles and methods
+for behavioral analysis for Alzheimer's disease neuroscience research.
+\textit{Front Aging Neurosci}. 2024;16:1517416.
+\doi{10.3389/fnagi.2024.1517416}
+
+\bibitem[Garduño et al.(2026)]{Garduno2026}
+Garduño BM, Melgarejo T, Cogram P, Holmes TC, Xu X.
+Unconventional animal models of Alzheimer's disease and aging: key insights
+from the UAMAA 2026 conference. \textit{Lab Anim (NY)}. 2026;55:367--370.
+\doi{10.1038/s41684-026-01789-4}
+
+\bibitem[Gladyshev et al.(2016)]{Gladyshev2016}
+Gladyshev VN, Arnér ES, Berry MJ, et al.
+Selenoprotein gene nomenclature. \textit{J Biol Chem}. 2016;291:24036--24040.
+\doi{10.1074/jbc.M116.756155}
+
+\bibitem[Hurley et al.(2018)]{Hurley2018}
+Hurley MJ, Deacon RMJ, Beyer K, et al.
+The long-lived \textit{Octodon degus} as a rodent drug discovery model for
+Alzheimer's and other age-related diseases. \textit{Pharmacol Ther}.
+2018;188:36--44. \doi{10.1016/j.pharmthera.2018.03.001}
+
+\bibitem[Hurley et al.(2022)]{Hurley2022}
+Hurley MJ, Urra C, Garduño BM, et al.
+Genome sequencing variations in the \textit{Octodon degus}, an
+unconventional natural model of aging and Alzheimer's disease.
+\textit{Front Aging Neurosci}. 2022;14:894994. \doi{10.3389/fnagi.2022.894994}
+
+\bibitem[Hurley et al.(2025)]{Hurley2025}
+Hurley MJ, Garduño BM, Deacon RMJ, Holmes TC, Xu X, Cogram P.
+\textit{Octodon degus}: a natural animal model of aging and Alzheimer's
+disease. \textit{Lab Anim (NY)}. 2025;54:219--222.
+\doi{10.1038/s41684-025-01602-8}
+
+\bibitem[Inestrosa et al.(2005)]{Inestrosa2005}
+Inestrosa NC, Reyes AE, Chacón MA, et al.
+Human-like rodent amyloid-$\beta$-peptide determines Alzheimer pathology in
+aged wild-type \textit{Octodon degu}. \textit{Neurobiol Aging}.
+2005;26:1023--1028. \doi{10.1016/j.neurobiolaging.2004.09.016}
+
+\bibitem[Kalvari et al.(2021)]{Kalvari2021}
+Kalvari I, Nawrocki EP, Ontiveros-Palacios N, et al.
+Rfam 14: expanded coverage of metagenomic, viral and microRNA families.
+\textit{Nucleic Acids Res}. 2021;49:D192--D200. \doi{10.1093/nar/gkaa1047}
+
+\bibitem[Kasaikina et al.(2011)]{Kasaikina2011}
+Kasaikina MV, Lobanov AV, Malinouski MY, et al.
+Reduced utilization of selenium by naked mole rats due to a specific defect
+in GPx1 expression. \textit{J Biol Chem}. 2011;286:17005--17014.
+\doi{10.1074/jbc.M110.216267}
+
+\bibitem[Kryukov et al.(2003)]{Kryukov2003}
+Kryukov GV, Castellano S, Novoselov SV, Lobanov AV, Zehtab O, Guigó R,
+Gladyshev VN.
+Characterization of mammalian selenoproteomes.
+\textit{Science}. 2003;300:1439--1443. \doi{10.1126/science.1083516}
+
+\bibitem[Labunskyy et al.(2014)]{Labunskyy2014}
+Labunskyy VM, Hatfield DL, Gladyshev VN.
+Selenoproteins: molecular pathways and physiological roles.
+\textit{Physiol Rev}. 2014;94:739--777. \doi{10.1152/physrev.00039.2013}
+
+\bibitem[Langmead et al.(2009)]{Langmead2009}
+Langmead B, Trapnell C, Pop M, Salzberg SL.
+Ultrafast and memory-efficient alignment of short DNA sequences to the human
+genome. \textit{Genome Biol}. 2009;10:R25. \doi{10.1186/gb-2009-10-3-r25}
+
+\bibitem[Lindsay et al.(2020)]{Lindsay2020}
+Lindsay CB, Zolezzi JM, Rivera DS, et al.
+Andrographolide reduces neuroinflammation and oxidative stress in aged
+\textit{Octodon degus}. \textit{Mol Neurobiol}. 2020;57:1131--1145.
+\doi{10.1007/s12035-019-01784-6}
+
+\bibitem[Lobanov et al.(2007)]{Lobanov2007}
+Lobanov AV, Fomenko DE, Zhang Y, et al.
+Evolutionary dynamics of eukaryotic selenoproteomes: large selenoproteomes
+may associate with aquatic life and small with terrestrial life.
+\textit{Genome Biol}. 2007;8:R198. \doi{10.1186/gb-2007-8-9-r198}
+
+\bibitem[Lobanov et al.(2008)]{Lobanov2008}
+Lobanov AV, Hatfield DL, Gladyshev VN.
+Reduced reliance on the trace element selenium during evolution of mammals.
+\textit{Genome Biol}. 2008;9:R62. \doi{10.1186/gb-2008-9-3-r62}
+
+\bibitem[Lobanov et al.(2009)]{Lobanov2009}
+Lobanov AV, Hatfield DL, Gladyshev VN.
+Eukaryotic selenoproteins and selenoproteomes.
+\textit{Biochim Biophys Acta}. 2009;1790:1424--1428.
+\doi{10.1016/j.bbagen.2009.05.014}
+
+\bibitem[Mariotti and Guigó(2010)]{Mariotti2010}
+Mariotti M, Guigó R.
+Selenoprofiles: profile-based scanning of eukaryotic genome sequences for
+selenoprotein genes.
+\textit{Bioinformatics}. 2010;26:2656--2663. \doi{10.1093/bioinformatics/btq516}
+
+\bibitem[Mariotti et al.(2012)]{Mariotti2012}
+Mariotti M, Ridge PG, Zhang Y, et al.
+Composition and evolution of the vertebrate and mammalian selenoproteomes.
+\textit{PLoS One}. 2012;7:e33066. \doi{10.1371/journal.pone.0033066}
+
+\bibitem[Mariotti et al.(2013)]{Mariotti2013}
+Mariotti M, Lobanov AV, Guigó R, Gladyshev VN.
+SECISearch3 and Seblastian: new tools for prediction of SECIS elements and
+selenoproteins. \textit{Nucleic Acids Res}. 2013;41:e149.
+\doi{10.1093/nar/gkt550}
+
+\bibitem[Mariotti et al.(2015)]{Mariotti2015}
+Mariotti M, Santesmasses D, Capella-Gutierrez S, et al.
+Evolution of selenophosphate synthetases: emergence and relocation of
+function through independent duplications and recurrent subfunctionalization.
+\textit{Genome Res}. 2015;25:1256--1267. \doi{10.1101/gr.190538.115}
+
+\bibitem[Mugnaini et al.(2020)]{Mugnaini2020}
+Mugnaini M, Deacon R, Sampieri G, et al.
+From genes to cognition: \textit{Octodon degus}, an animal model for AD
+translational research [abstract]. \textit{Alzheimers Dement}.
+2020;16(S3):e047726. \doi{10.1002/alz.047726}
+
+\bibitem[Mugnaini et al.(2022)]{Mugnaini2022}
+Mugnaini M, Polania D, Diaz Y, et al.
+Spatial maps and oscillations in the healthy hippocampus of \textit{Octodon
+degus}, a natural model of sporadic Alzheimer's disease.
+\textit{Sci Rep}. 2022;12:7350. \doi{10.1038/s41598-022-11153-4}
+
+\bibitem[Nawrocki and Eddy(2013)]{Nawrocki2013}
+Nawrocki EP, Eddy SR.
+Infernal 1.1: 100-fold faster RNA homology searches.
+\textit{Bioinformatics}. 2013;29:2933--2935. \doi{10.1093/bioinformatics/btt509}
+
+\bibitem[Santesmasses et al.(2017)]{Santesmasses2017}
+Santesmasses D, Mariotti M, Guigó R.
+Computational identification of the selenocysteine tRNA (tRNASec) in genomes.
+\textit{PLoS Comput Biol}. 2017;13:e1005383. \doi{10.1371/journal.pcbi.1005383}
+
+\bibitem[Santesmasses et al.(2020)]{Santesmasses2020}
+Santesmasses D, Mariotti M, Gladyshev VN.
+Bioinformatics of selenoproteins. \textit{Antioxid Redox Signal}.
+2020;33:525--536. \doi{10.1089/ars.2020.8044}
+
+\bibitem[Schoenmakers et al.(2010)]{Schoenmakers2010}
+Schoenmakers E, Agostini M, Mitchell C, et al.
+Mutations in the selenocysteine insertion sequence-binding protein 2 gene lead
+to a multisystem selenoprotein deficiency disorder in humans.
+\textit{J Clin Invest}. 2010;120:4220--4235. \doi{10.1172/JCI43653}
+
+\bibitem[Seeher et al.(2014)]{Seeher2014}
+Seeher S, Atassi T, Mahdi Y, et al.
+Secisbp2 is essential for embryonic development and enhances selenoprotein
+expression. \textit{Antioxid Redox Signal}. 2014;21:835--849.
+\doi{10.1089/ars.2013.5358}
+
+\bibitem[Shumate and Salzberg(2021)]{Shumate2021}
+Shumate A, Salzberg SL.
+Liftoff: accurate mapping of gene annotations.
+\textit{Bioinformatics}. 2021;37:1639--1643. \doi{10.1093/bioinformatics/btaa1016}
+
+\bibitem[Slater and Birney(2005)]{Slater2005}
+Slater GSC, Birney E.
+Automated generation of heuristics for biological sequence comparison.
+\textit{BMC Bioinformatics}. 2005;6:31. \doi{10.1186/1471-2105-6-31}
+
+\bibitem[Steffen et al.(2016)]{Steffen2016}
+Steffen J, Krohn M, Paarmann K, et al.
+Revisiting rodent models: \textit{Octodon degus} as Alzheimer's disease
+model? \textit{Acta Neuropathol Commun}. 2016;4:91.
+\doi{10.1186/s40478-016-0363-y}
+
+\bibitem[Szabadfi et al.(2015)]{Szabadfi2015}
+Szabadfi K, Estrada C, Fernandez-Villalba E, et al.
+Retinal aging in the diurnal Chilean rodent (\textit{Octodon degus}):
+histological, ultrastructural and neurochemical alterations of the vertical
+information processing pathway. \textit{Front Cell Neurosci}. 2015;9:126.
+\doi{10.3389/fncel.2015.00126}
+
+\bibitem[Tan et al.(2022)]{Tan2022}
+Tan Z, Garduño BM, Aburto PF, et al.
+Cognitively impaired aged \textit{Octodon degus} recapitulate major
+neuropathological features of sporadic Alzheimer's disease.
+\textit{Acta Neuropathol Commun}. 2022;10:182.
+\doi{10.1186/s40478-022-01481-x}
+
+\bibitem[Ticó and Mariotti(2026)]{Tico2025}
+Ticó M, Mariotti M.
+The metazoan selenoproteome.
+\textit{Annu Rev Anim Biosci}. 2026;14:107--135.
+\doi{10.1146/annurev-animal-030424-072943}
+
+\bibitem[Ticó et al.(2026)]{Tico2026}
+Ticó M, Sullivan E, Guigó R, Mariotti M.
+Overcoming the widespread flaws in the annotation of vertebrate selenoprotein
+genes in public databases.
+\textit{PLoS Comput Biol}. 2026;22:e1013885. \doi{10.1371/journal.pcbi.1013885}
+
+\bibitem[van Groen et al.(2011)]{vanGroen2011}
+van Groen T, Kadish I, Popović N, et al.
+Age-related brain pathology in \textit{Octodon degu}: blood vessel, white
+matter and Alzheimer-like pathology. \textit{Neurobiol Aging}.
+2011;32:1651--1661. \doi{10.1016/j.neurobiolaging.2009.10.008}
+
+\bibitem[Zampieri et al.(2024)]{Zampieri2024}
+Zampieri G, Cabrol L, Urra C, et al.
+Microbiome alterations are associated with apolipoprotein E mutation in
+\textit{Octodon degus} and humans with Alzheimer's disease.
+\textit{iScience}. 2024;27:110348. \doi{10.1016/j.isci.2024.110348}
+
+\bibitem[Zhang et al.(2008)]{Zhang2008}
+Zhang Y, Zhou Y, Schweizer U, et al.
+Comparative analysis of selenocysteine machinery and selenoproteome gene
+expression in mouse brain identifies neurons as key functional sites of
+selenium in mammals. \textit{J Biol Chem}. 2008;283:2427--2438.
+\doi{10.1074/jbc.M707951200}
+
+\end{thebibliography}
+
+\end{document}

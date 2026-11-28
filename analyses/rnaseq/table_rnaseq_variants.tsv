@@ -1,0 +1,23 @@
+locus	chrom	pos	ref	alt	qual	effect	aa_change	dist_to_sec	samples_covered	carriers	carrier_ids	alt_allele_freq	alt_reads	passes
+retro_SELENOF.1	chr10	94802583	C	T	135.44	missense	Pro23Leu	73	0	0			10	False
+retro_SELENOF.1	chr10	94802786	T	C	120.44	missense	Phe91Leu	5	0	0			8	False
+Gpx6	chr13	119307407	G	A	51.4391	synonymous	Val102Val		0	0			4	False
+Selenos	chr15	67281908	T	C	43.0985	missense	Leu38Pro		0	0			6	False
+Selenok	chr19	87422805	G	T	156.44	synonymous	Pro70Pro	22	0	0			10	False
+Selenok	chr19	87422828	G	A	208.441	missense	Ser78Asn	14	0	0			14	False
+Selenow	chr2	31002515	A	G	584.149	missense	Gln88Arg	73	7	7	SRR6324452,SRR6324453,SRR6324454,SRR6324455,SRR6324456,SRR6324457,SRR6324458	1.00	355	True
+Txnrd1	chr2	152787021	T	C	87.5439	synonymous	Val199Val	373	0	0			9	False
+Selenom	chr20	25468103	T	C	136.845	synonymous	Pro132Pro	84	1	1	SRR6324456	1.00	17	True
+Selenop	chr23	52402765	A	T	117.669	synonymous	Pro252Pro	175	6	4	SRR6324452,SRR6324454,SRR6324455,SRR6324457	0.42	24	True
+Selenop	chr23	52402788	A	G	539.701	missense	His260Arg	183	6	6	SRR6324452,SRR6324454,SRR6324455,SRR6324456,SRR6324457,SRR6324458	0.92	101	True
+Selenop	chr23	52402808	C	G	49.5272	missense	Pro267Ala	190	7	2	SRR6324452,SRR6324453	0.14	16	True
+Selenop	chr23	52402904	C	T	356.857	synonymous	Leu299Leu	222	7	6	SRR6324452,SRR6324453,SRR6324454,SRR6324455,SRR6324457,SRR6324458	0.64	145	True
+Selenop	chr23	52403101	G	A	212.091	synonymous	Val364Val	287	6	4	SRR6324452,SRR6324453,SRR6324455,SRR6324457	0.42	43	True
+Selenoo	chr4	46637453	A	G	409.444	missense	His278Arg	383	2	2	SRR6324457,SRR6324458	1.00	34	True
+Selenoo	chr4	46641022	G	A	51.1273	missense	Arg468Gln	193	0	0			6	False
+Selenoo	chr4	46641035	T	C	113.44	synonymous	Ala472Ala	189	0	0			8	False
+Secisbp2	chr4	95460333	T	C	51.4391	synonymous	Pro205Pro		0	0			4	False
+retro_SELENOK.1	chr8	95625636	G	T	123.44	synonymous	Pro17Pro	75	0	0			8	False
+retro_SELENOK.1	chr8	95625766	A	G	105.847	missense	Asn61Asp	31	0	0			8	False
+retro_SELENOK.1	chr8	95625783	A	G	105.847	synonymous	Pro66Pro	26	0	0			8	False
+retro_MSRB.1	chr9	82656077	C	T	76.4053	synonymous	Ala176Ala	39	0	0			6	False

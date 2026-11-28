@@ -1,0 +1,37 @@
+#target name         accession query name           accession mdl mdl from   mdl to seq from   seq to strand trunc pass   gc  bias  score   E-value inc description of target
+#------------------- --------- -------------------- --------- --- -------- -------- -------- -------- ------ ----- ---- ---- ----- ------ --------- --- ---------------------
+chr2                 -         eukaryota            -          cm        1       89 29337207 29337122      -    no    1 0.57   0.0  101.4   4.9e-20 !   -
+chr13                -         bacteria             -          cm        1       94  91171082  91171164      +    no    1 0.58   0.0   49.0   1.7e-05 !   -
+chr1                 -         bacteria             -          cm        1       94  42493968  42493886      -    no    1 0.63   0.0   46.4   7.4e-05 !   -
+chr7                 -         bacteria             -          cm        1       94  39385192  39385110      -    no    1 0.58   0.0   46.4   7.4e-05 !   -
+chr13                -         bacteria             -          cm        1       94 118751201 118751119      -    no    1 0.58   0.0   46.4   7.4e-05 !   -
+chr13                -         bacteria             -          cm        1       94 118748845 118748763      -    no    1 0.55   0.0   46.4   7.5e-05 !   -
+chr13                -         bacteria             -          cm        1       94  91176142  91176224      +    no    1 0.59   0.0   46.3     8e-05 !   -
+chr13                -         bacteria             -          cm        1       94 119362847 119362765      -    no    1 0.59   0.0   45.9    0.0001 !   -
+chr13                -         bacteria             -          cm        1       94 118546482 118546564      +    no    1 0.59   0.0   45.9    0.0001 !   -
+chr13                -         bacteria             -          cm        1       94 118718148 118718230      +    no    1 0.59   0.0   45.7   0.00011 !   -
+chr13                -         bacteria             -          cm        1       94  91154068  91153986      -    no    1 0.57   0.0   44.9   0.00018 !   -
+chr13                -         bacteria             -          cm        1       94 118749695 118749777      +    no    1 0.58   0.0   44.7    0.0002 !   -
+chr11                -         bacteria             -          cm        1       94  30088699  30088781      +    no    1 0.58   0.0   44.3   0.00026 !   -
+chr7                 -         bacteria             -          cm        1       94  39214103  39214021      -    no    1 0.60   0.0   44.3   0.00026 !   -
+chr13                -         bacteria             -          cm        1       94 118643369 118643451      +    no    1 0.60   0.0   43.4   0.00042 !   -
+chr13                -         bacteria             -          cm        1       94 118597913 118597995      +    no    1 0.59   0.0   42.3    0.0008 !   -
+chr13                -         bacteria             -          cm        1       94 118742093 118742175      +    no    1 0.57   0.0   42.3   0.00082 !   -
+chr4                 -         bacteria             -          cm        1       94  82057954  82057872      -    no    1 0.58   0.0   42.2   0.00084 !   -
+chr15                -         bacteria             -          cm        1       94  91102883  91102965      +    no    1 0.59   0.0   42.1   0.00094 !   -
+chr7                 -         bacteria             -          cm        1       94  39261268  39261350      +    no    1 0.59   0.0   42.1   0.00094 !   -
+chr13                -         bacteria             -          cm        1       94 118601022 118600939      -    no    1 0.57   0.0   42.0   0.00098 !   -
+chr16                -         bacteria             -          cm        1       94  42705212  42705130      -    no    1 0.57   0.0   40.0     0.003 !   -
+chr18                -         bacteria             -          cm        1       94  63756128  63756211      +    no    1 0.55   0.0   39.6     0.004 !   -
+chr13                -         bacteria             -          cm        1       94 118798569 118798486      -    no    1 0.61   0.0   38.0    0.0099 !   -
+chr2                 -         archaea              -          cm        1       90 29337207 29337122      -    no    1 0.57   0.0   51.5   0.00015 !   -
+#
+# Program:         cmsearch
+# Version:         1.1.5 (Sep 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /Users/franciscoaltimiras/seleno_analysis/secmarker/library/tRNAsec_db.cm
+# Target file:     /Users/franciscoaltimiras/seleno_analysis/odegus_genome.fasta
+# Option settings: cmsearch --tblout /Users/franciscoaltimiras/seleno_analysis/secmarker_results/odegus_trnasec.tblout --notextw -E 0.01 --cpu 4 /Users/franciscoaltimiras/seleno_analysis/secmarker/library/tRNAsec_db.cm /Users/franciscoaltimiras/seleno_analysis/odegus_genome.fasta 
+# Current dir:     /Users/franciscoaltimiras/Desktop/PROYECTOS/COGRAM LAB
+# Date:            Mon May 25 02:29:31 2026
+# [ok]

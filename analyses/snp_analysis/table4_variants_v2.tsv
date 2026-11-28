@@ -1,0 +1,22 @@
+gene	population	variant	ref_length	sec_positions	ref_residue_at_pos	label_matches_ref	distance_to_sec	aa_from	pos	aa_to
+Gpx1	Maipu	Gly199Val	201	47	G	yes	152	Gly	199	Val
+Gpx2	Maipu	Ala117Thr	190	40	A	yes	77	Ala	117	Thr
+Gpx3	Maipu	Gly35Ser	231	73	G	yes	38	Gly	35	Ser
+Secisbp2	Bocatoma	Glu794Lys	832		E	yes		Glu	794	Lys
+Selenof	Maipu	Gly6Glu	162	93	G	yes	87	Gly	6	Glu
+Selenof	Maipu	Arg161Cys	162	93	R	yes	68	Arg	161	Cys
+Selenon	Bocatoma	Ser415Leu	556	428	S	yes	13	Ser	415	Leu
+Selenoo	Bocatoma	Gly260Ser	556	554	G	yes	294	Gly	260	Ser
+Selenoo	Bocatoma	Arg350Thr	556	554	A	no	204	Arg	350	Thr
+Selenoo	Maipu	Ala21Thr	556	554	A	yes	533	Ala	21	Thr
+Selenoo	Maipu	Arg151His	556	554	R	yes	403	Arg	151	His
+Selenoo	Maipu	Arg361Gln	556	554	R	yes	193	Arg	361	Gln
+Selenop	Maipu	Pro249Ala	362	59	P	yes	190	Pro	249	Ala
+Selenow	Maipu	Val52Ile	87	13	V	yes	39	Val	52	Ile
+Txnrd1	Bocatoma	Gly213Cys	499	498	G	yes	285	Gly	213	Cys
+Txnrd1	Bocatoma	Gly470Arg	499	498	G	yes	28	Gly	470	Arg
+Txnrd1	Maipu	Gly87Ser	499	498	G	yes	411	Gly	87	Ser
+Txnrd1	Maipu	Ala331Thr	499	498	A	yes	167	Ala	331	Thr
+Txnrd2	Maipu	Pro37Leu	524	523	P	yes	486	Pro	37	Leu
+Txnrd2	Maipu	Asp41Asn	524	523	D	yes	482	Asp	41	Asn
+Txnrd2	Maipu	Gly420Arg	524	523	G	yes	103	Gly	420	Arg
